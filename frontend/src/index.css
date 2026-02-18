@@ -1,1 +1,41 @@
 @import "tailwindcss";
+
+@theme {
+  /* Custom Aura Brand Colors */
+  --color-aura-primary: #3b82f6;
+  --color-aura-secondary: #6366f1;
+  --color-aura-accent: #a855f7;
+
+  /* Custom Animations */
+  --animate-blob: blob 7s infinite;
+  --animate-shake: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+  
+  @keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+  }
+}
+
+/* Global Transitions */
+* {
+  @apply transition-colors duration-200;
+}
+
+/* Custom Utilities for Glassmorphism */
+.glass {
+  @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-xl;
+}
+
+body {
+  @apply m-0 min-h-screen bg-slate-50 text-slate-900 antialiased;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
