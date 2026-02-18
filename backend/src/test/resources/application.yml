@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: aura-dropshipping-test
+
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: aura_dropshipping_test
+      # REMOVED username and password keys completely for local testing
+      authentication-database: admin
+    
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      timeout: 60000
+
+  mail:
+    host: localhost
+    port: 1025
+    username: test-user
+    password: test-password
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+  expiration: 3600000
+  refresh-token:
+    expiration: 7200000
+
+stripe:
+  api-key: sk_test_dummy
+  webhook-secret: whsec_dummy
+  currency: USD
+
+app:
+  cors:
+    allowed-origins: "*"
+  
+  dropshipping:
+    profit-margin: 30
+    auto-order: false
+    low-stock-threshold: 5
+    max-order-quantity: 50
+    enable-inventory-alerts: false
+    sync-supplier-inventory: false
+    sync-interval: 3600000
+    
+  analytics:
+    enabled: false
+    track-page-views: false
+    track-conversions: false

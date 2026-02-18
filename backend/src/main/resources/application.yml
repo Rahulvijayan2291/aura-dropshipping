@@ -1,0 +1,183 @@
+spring:
+  application:
+    name: aura-dropshipping
+    version: 2.0.0
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  data:
+    mongodb:
+      host: ${MONGODB_HOST:localhost}
+      port: ${MONGODB_PORT:27017}
+      database: ${MONGODB_DATABASE:aura_dropshipping}
+      authentication-database: admin
+      auto-index-creation: true
+    
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 60000
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 60000
+      cache-null-values: false
+      use-key-prefix: true
+      key-prefix: "aura:"
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:user@example.com}
+    password: ${MAIL_PASSWORD:password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+      file-size-threshold: 2KB
+      location: /tmp
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+server:
+  port: ${PORT:8080}
+  # FIX: Commented out both the servlet key and the context-path
+  # servlet:
+  #   context-path: /api
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+    min-response-size: 1024
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: never
+    include-exception: false
+  tomcat:
+    max-threads: 200
+    min-spare-threads: 10
+    max-connections: 10000
+    accept-count: 100
+    connection-timeout: 20000
+
+jwt:
+  secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+  expiration: ${JWT_EXPIRATION:86400000}
+  refresh-token:
+    expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+
+stripe:
+  api-key: ${STRIPE_API_KEY:sk_test_dummy_key}
+  webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_dummy_secret}
+  currency: USD
+
+paypal:
+  client-id: ${PAYPAL_CLIENT_ID:dummy_client_id}
+  client-secret: ${PAYPAL_CLIENT_SECRET:dummy_client_secret}
+  mode: ${PAYPAL_MODE:sandbox}
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:8080}
+    allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+    allowed-headers: "*"
+    allow-credentials: true
+    max-age: 3600
+
+  dropshipping:
+    profit-margin: ${PROFIT_MARGIN:30}
+    auto-order: ${AUTO_ORDER:true}
+    low-stock-threshold: ${LOW_STOCK_THRESHOLD:10}
+    max-order-quantity: ${MAX_ORDER_QUANTITY:100}
+    enable-inventory-alerts: ${ENABLE_INVENTORY_ALERTS:true}
+    sync-supplier-inventory: ${SYNC_SUPPLIER_INVENTORY:true}
+    sync-interval: ${SYNC_INTERVAL:3600000}
+    
+  analytics:
+    enabled: ${ENABLE_ANALYTICS:true}
+    track-page-views: ${TRACK_PAGE_VIEWS:true}
+    track-conversions: ${TRACK_CONVERSIONS:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,env,beans,mappings
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+    metrics:
+      enabled: true
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+  info:
+    env:
+      enabled: true
+    git:
+      enabled: true
+    java:
+      enabled: true
+    os:
+      enabled: true
+
+springdoc:
+  api-docs:
+    path: /api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+    try-it-out-enabled: true
+    filter: true
+  show-actuator: true
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+logging:
+  level:
+    com.aura.dropshipping: ${LOG_LEVEL:DEBUG}
+    org.springframework.data.mongodb.core: DEBUG
+    org.springframework.security: INFO
+    org.springframework.web: INFO
+    org.hibernate: ERROR
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/aura-dropshipping.log
+    max-size: 10MB
+    max-history: 30
+    total-size-cap: 100MB
